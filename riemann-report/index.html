@@ -1,0 +1,375 @@
+<title>素数とリーマン予想</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: 方眼ノート。1本の縦の道を、素数のマーカー色で区切っていく */
+:root {
+  --paper: #f6f8fb;
+  --grid: #e1e7f0;
+  --ink: #1d2433;
+  --muted: #5b667a;
+  --line: #c9d3e2;
+  --card: #ffffff;
+  --accent: #2a4bd7;        /* 青ペン */
+  --prime: #f2a900;         /* 素数マーカー */
+  --prime-ink: #6b4a00;
+  --prime-bg: #fff3cf;
+  --crossed: #b9c2d1;
+  --ok: #1f8a5b;
+  --warn: #b35a00;
+  --f-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-num: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161f; --grid: #1c2230; --ink: #e7ebf3; --muted: #9aa5b8; --line: #2c3547;
+    --card: #181e2a; --accent: #8ea6ff; --prime: #ffc23d; --prime-ink: #ffd77a; --prime-bg: #3a2f12;
+    --crossed: #4a5468; --ok: #5ccf98; --warn: #ffab5c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161f; --grid: #1c2230; --ink: #e7ebf3; --muted: #9aa5b8; --line: #2c3547;
+  --card: #181e2a; --accent: #8ea6ff; --prime: #ffc23d; --prime-ink: #ffd77a; --prime-bg: #3a2f12;
+  --crossed: #4a5468; --ok: #5ccf98; --warn: #ffab5c; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.85;
+}
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 56px;
+}
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.35; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 900; }
+h2 { font-size: 1.6rem; font-weight: 900; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+rt { font-size: 0.55em; color: var(--muted); }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+mark { background: linear-gradient(transparent 55%, var(--prime-bg) 55%); color: inherit; padding: 0 2px; }
+
+/* ヘッダー */
+.hero { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--f-num); font-size: 0.8rem; letter-spacing: 0.12em; color: var(--accent); }
+.hero .lead { font-size: 1.08rem; color: var(--muted); max-width: 36em; }
+.primes-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.primes-strip span {
+  font-family: var(--f-num); font-weight: 700; font-size: 0.9rem;
+  min-width: 2.4em; text-align: center; padding: 2px 6px; border-radius: 6px;
+  background: var(--prime-bg); color: var(--prime-ink);
+}
+.who { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+.who b { color: var(--ink); }
+
+/* セクション */
+section { display: flex; flex-direction: column; gap: 18px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.sec-head .pnum {
+  font-family: var(--f-num); font-weight: 700; font-size: 0.95rem; color: var(--prime-ink);
+  background: var(--prime); color: #2b1d00; border-radius: 6px; padding: 0 8px; flex: none;
+}
+.body { display: flex; flex-direction: column; gap: 14px; max-width: 40em; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.note { border-left: 4px solid var(--accent); background: var(--card); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 0.95rem; }
+.note.warn { border-left-color: var(--warn); }
+.mom { font-size: 0.92rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+.mom b { color: var(--ink); }
+
+/* ふるい */
+.sieve-ui { display: flex; flex-direction: column; gap: 12px; }
+.sieve-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.sieve-grid div {
+  aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px;
+  font-family: var(--f-num); font-weight: 700; font-size: clamp(0.7rem, 2.6vw, 0.95rem);
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+  transition: background .25s, color .25s;
+}
+.sieve-grid div.one { color: var(--crossed); }
+.sieve-grid div.x { color: var(--crossed); text-decoration: line-through; background: transparent; }
+.sieve-grid div.p { background: var(--prime); color: #2b1d00; border-color: var(--prime); }
+.sieve-grid div.now { outline: 3px solid var(--accent); outline-offset: 1px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  font-family: var(--f-display); font-weight: 700; font-size: 1rem;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 6px 18px; cursor: pointer;
+}
+button.primary { background: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.sieve-msg { font-size: 0.95rem; min-height: 1.8em; }
+
+/* 表 */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+th { font-family: var(--f-display); font-weight: 700; color: var(--muted); font-size: 0.85rem; }
+td.r { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+
+/* 零点の図 */
+.zeros svg { width: 100%; height: auto; display: block; }
+.zeros .axis { stroke: var(--muted); stroke-width: 1.2; }
+.zeros .crit { stroke: var(--accent); stroke-width: 3; }
+.zeros .band { fill: var(--accent); opacity: .08; }
+.zeros .dot { fill: var(--prime); stroke: var(--ink); stroke-width: 1.2; }
+.zeros text { fill: var(--muted); font-family: var(--f-num); font-size: 12px; }
+.zeros text.lbl { fill: var(--accent); font-family: var(--f-body); font-weight: 700; font-size: 13px; }
+
+/* タイムライン */
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.tl li { display: grid; grid-template-columns: 7.5em 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.tl li:last-child { border-bottom: 0; }
+.tl .d { font-family: var(--f-num); font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+.tl li > div { min-width: 0; }
+@media (max-width: 480px) { .tl li { grid-template-columns: 1fr; gap: 2px; } }
+
+.status { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.status .s { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.pill { align-self: flex-start; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 1px 10px; border: 1.5px solid currentColor; }
+.pill.ok { color: var(--ok); }
+.pill.wait { color: var(--warn); }
+.status .s p { font-size: 0.9rem; }
+
+/* たとえ比較 */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare > div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.compare .big { font-family: var(--f-num); font-weight: 700; font-size: 2rem; line-height: 1.1; }
+.compare .big.ai { color: var(--warn); }
+@media (max-width: 480px) { .compare { grid-template-columns: 1fr; } }
+
+.qs { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.sources { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.sources ul { margin: 0; padding-left: 1.2em; }
+.sources a { color: var(--accent); word-break: break-all; }
+footer { font-size: 0.85rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">2026.11.30 ・ わが家の解説レポート</div>
+    <h1>素数のなぞと、<br>リーマン予想のニュース</h1>
+    <p class="lead">167年間だれにも解けなかった「素数のならび方」の問題が、2026年11月、数学者とAIのチームによって解かれたと発表されました。今日いっしょに聞いた解説を、ひとつずつ整理します。</p>
+    <div class="primes-strip" aria-label="素数の例">
+      <span>2</span><span>3</span><span>5</span><span>7</span><span>11</span><span>13</span><span>17</span><span>19</span><span>23</span><span>29</span><span>31</span><span>37</span><span>41</span><span>43</span><span>47</span>
+    </div>
+    <div class="who"><span><b>読む人</b>：小学6年生と、お母さん</span><span>・</span><span>うすい文字の「おとな向けメモ」は飛ばしてもOK</span></div>
+  </header>
+
+  <!-- 1 -->
+  <section>
+    <div class="sec-head"><span class="pnum">2</span><h2>素数ってなんだっけ？</h2></div>
+    <div class="body">
+      <p><b>1とその数自身でしか割り切れない、2以上の数</b>が素数です。6は2×3に分けられるので素数ではありません。7はどうやっても分けられないので素数です。</p>
+      <p>素数は「数の原子」のようなものです。元素ラボで見た元素が組み合わさってすべての物質ができるように、<mark>どんな数も素数のかけ算で作れます</mark>。たとえば 60 = 2×2×3×5 です。</p>
+    </div>
+    <div class="card sieve-ui">
+      <h3>やってみよう：エラトステネスのふるい</h3>
+      <p style="font-size:.93rem">2200年以上前のギリシャの学者が考えた、素数の見つけ方です。ボタンを押すたびに、いちばん小さい残りの数を素数にして、その倍数をぜんぶ消していきます。</p>
+      <div class="sieve-grid" id="sieve" aria-live="polite"></div>
+      <div class="controls">
+        <button class="primary" id="step">つぎの素数でふるう</button>
+        <button id="all">さいごまで</button>
+        <button id="reset">やりなおす</button>
+      </div>
+      <p class="sieve-msg" id="msg">まず「つぎの素数でふるう」を押してね。</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="sec-head"><span class="pnum">3</span><h2>素数はバラバラに出てくる</h2></div>
+    <div class="body">
+      <p>ふるいをやってみると、素数の出てき方には決まった間かくがありません。2と3はとなり同士なのに、89の次の素数は97で、8もあいています。</p>
+      <p>でも、たくさん数えると、だんだん<b>まばらになっていく</b>ことが分かります。</p>
+    </div>
+    <div class="tbl-wrap card" style="padding:8px 14px">
+      <table>
+        <thead><tr><th>ここまでに</th><th style="text-align:right">素数の数</th><th style="text-align:right">100個あたり</th></tr></thead>
+        <tbody>
+          <tr><td class="num">100</td><td class="r">25</td><td class="r">25個</td></tr>
+          <tr><td class="num">1,000</td><td class="r">168</td><td class="r">約17個</td></tr>
+          <tr><td class="num">10,000</td><td class="r">1,229</td><td class="r">約12個</td></tr>
+          <tr><td class="num">100,000</td><td class="r">9,592</td><td class="r">約10個</td></tr>
+          <tr><td class="num">1,000,000</td><td class="r">78,498</td><td class="r">約8個</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="body">
+      <p>「だいたい何個あるか」は、計算でかなり正確に予想できます（<ruby>素数定理<rt>そすうていり</rt></ruby>）。でも、<b>その予想がどれくらいずれるのか</b>が、ずっと分かりませんでした。ここで登場するのがリーマン予想です。</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="sec-head"><span class="pnum">5</span><h2>リーマン予想ってなに？</h2></div>
+    <div class="body">
+      <p>1859年、ドイツの数学者<b>ベルンハルト・リーマン</b>が、素数の秘密をにぎっているふしぎな関数を見つけました。<b>ゼータ関数</b>といいます。</p>
+      <p>この関数には、答えが 0 になる特別な場所（<ruby>零点<rt>れいてん</rt></ruby>）がたくさんあります。リーマンは<mark>「その場所は、ぜんぶ1本のまっすぐな線の上にならんでいるはずだ」</mark>と考えました。これがリーマン予想です。</p>
+      <p>零点が1本の線にきれいにならんでいれば、素数の数の予想は<b>ほとんどずれない</b>ことが保証されます。バラバラに見える素数のうらに、きちんとしたルールがあるということです。</p>
+    </div>
+    <figure class="card zeros" style="margin:0">
+      <svg viewBox="0 0 640 300" role="img" aria-label="ゼータ関数の零点が、実部1/2の線の上にならんでいる図">
+        <rect class="band" x="200" y="20" width="240" height="250"/>
+        <line class="axis" x1="60" y1="270" x2="600" y2="270"/>
+        <line class="axis" x1="200" y1="20" x2="200" y2="270" stroke-dasharray="4 4"/>
+        <line class="axis" x1="440" y1="20" x2="440" y2="270" stroke-dasharray="4 4"/>
+        <line class="crit" x1="320" y1="20" x2="320" y2="270"/>
+        <text x="194" y="288" text-anchor="middle">0</text>
+        <text x="320" y="288" text-anchor="middle">1/2</text>
+        <text x="440" y="288" text-anchor="middle">1</text>
+        <text class="lbl" x="332" y="36">この線の上にぜんぶある？</text>
+        <!-- 実際の零点の高さ 14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77 (×4.8) -->
+        <circle class="dot" cx="320" cy="202.2" r="6"/>
+        <circle class="dot" cx="320" cy="169.1" r="6"/>
+        <circle class="dot" cx="320" cy="150.0" r="6"/>
+        <circle class="dot" cx="320" cy="124.0" r="6"/>
+        <circle class="dot" cx="320" cy="111.9" r="6"/>
+        <circle class="dot" cx="320" cy="89.6" r="6"/>
+        <circle class="dot" cx="320" cy="73.6" r="6"/>
+        <circle class="dot" cx="320" cy="62.0" r="6"/>
+        <circle class="dot" cx="320" cy="39.6" r="6"/>
+        <text x="332" y="206">14.13…</text>
+        <text x="332" y="173">21.02…</text>
+        <text x="332" y="154">25.01…</text>
+        <text x="72" y="140">うすい帯の中に</text>
+        <text x="72" y="158">あることは分かっていた</text>
+      </svg>
+      <figcaption style="font-size:.85rem;color:var(--muted);margin-top:8px">黄色い点が、本物の零点の位置（下から9個）。コンピュータで何兆個も調べて、ぜんぶこの線の上でした。でも「無限にある零点がぜんぶそう」と証明するのは別の話です。</figcaption>
+    </figure>
+    <div class="note">たとえるなら、夜空にバラバラに見える星（素数）の並びを決めている「楽譜」があって、その音符がぜんぶ1本の線にそろっている、という予想です。</div>
+    <p class="mom"><b>おとな向けメモ：</b>ζ(s) = 1 + 1/2ˢ + 1/3ˢ + … を複素数に広げた関数で、「自明でない零点の実部はすべて 1/2」という主張。正しければ、x までの素数の個数と予想値のずれは、だいたい √x 程度におさまります。クレイ数学研究所の懸賞金100万ドルの「ミレニアム問題」のひとつです。</p>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="sec-head"><span class="pnum">7</span><h2>2026年に何が起きたの？</h2></div>
+    <ol class="tl card" style="padding:4px 20px">
+      <li><span class="d">1859年</span><div>リーマンが予想を発表。そこから167年、世界中の数学者が挑戦しても解けませんでした。</div></li>
+      <li><span class="d">2026年8月</span><div>AnthropicというAI会社のAI「Claude」が、「線の上にあると証明できている零点の割合」の記録を伸ばしました。まだ全部ではなく一部です。</div></li>
+      <li><span class="d">2026年11月20日</span><div>数学者の<b>レベント・アルポゲさん</b>が、Claudeといっしょにリーマン予想を証明したと発表しました。</div></li>
+      <li><span class="d">11月21日</span><div>証明をチェックするソフト「Lean」をつくっている人たちが、「コンピュータで確認した。正しい」と発表しました。</div></li>
+      <li><span class="d">11月25日</span><div>1700万行もあった証明を、ずっと短くまとめた版が公開されました。</div></li>
+    </ol>
+    <div class="body">
+      <h3>証明が「プログラム」で書かれている</h3>
+      <p>ふつう数学の証明は、文章と式で書いた論文です。今回の証明は<b>Lean（リーン）</b>という特別なプログラムの言葉で書かれています。Leanは、証明の1行1行が本当に正しいかをコンピュータがすべてチェックしてくれる道具です。人間のうっかりミスが入りこめません。</p>
+    </div>
+    <div class="status">
+      <div class="s"><span class="pill ok">すんだ</span><b>コンピュータのチェック</b><p>Leanで全部の行が正しいと確認された</p></div>
+      <div class="s"><span class="pill wait">まだ</span><b>人が読める説明</b><p>数学者が「なぜ正しいか」を理解できる論文はまだない</p></div>
+      <div class="s"><span class="pill wait">まだ</span><b>正式なみとめ</b><p>懸賞金を出す研究所は、11月21日時点でまだ「未解決」としている</p></div>
+    </div>
+    <p class="mom"><b>おとな向けメモ：</b>アルポゲ氏はAnthropic所属。同じ方法で「一般化リーマン予想」（ディリクレL関数）も解けたとしています。本人は、証明の一部は自分の専門外で、Claudeがまとめた説明の質にもばらつきがあったと認めていると報じられています。ニュースの細部は報道によって食い違いもあるので、今後の続報で変わる可能性があります。</p>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <div class="sec-head"><span class="pnum">11</span><h2>解けると何が変わるの？</h2></div>
+    <div class="body">
+      <p><b>1. 素数のならび方の「ずれ」に上限がつく</b><br>素数がどれくらいの数あるかを、とても正確に言えるようになります。</p>
+      <p><b>2. 「もしリーマン予想が正しければ…」という研究が一気に本物になる</b><br>数学者たちはリーマン予想を仮に正しいとして、何千もの定理を作ってきました。それらがまとめて「正しい」と決まります。</p>
+      <p><b>3. 新しい数学の道具が手に入る</b><br>167年解けなかった問題を解いた方法は、ほかの問題にも使える可能性があります。じつはこれがいちばん大きいと言われています。</p>
+    </div>
+    <div class="note warn"><b>よくある勘ちがい：</b>「素数を使った暗号（ネットのお買い物などを守るしくみ）が破られる」と言われることがありますが、<b>直接は関係ありません</b>。暗号は「大きな数を素数に分けるのがとても大変」なことで守られていて、リーマン予想が解けてもその大変さは変わりません。</div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="sec-head"><span class="pnum">13</span><h2>その先の「シンギュラリティ」って？</h2></div>
+    <div class="body">
+      <p><b>シンギュラリティ</b>は、AIの進歩がどんどん速くなって、世の中が大きく変わる時点のことを言います。解説では、数学の進み方が急に速くなったことがその例として紹介されていました。</p>
+    </div>
+    <div class="compare">
+      <div><span style="font-size:.85rem;color:var(--muted)">2000年からの約25年間</span><span class="big num">約90問</span><span style="font-size:.9rem">解かれた未解決問題</span></div>
+      <div><span style="font-size:.85rem;color:var(--muted)">AIが来てからの14か月</span><span class="big ai num">＋230問</span><span style="font-size:.9rem">解かれた未解決問題</span></div>
+    </div>
+    <div class="body">
+      <p>すごい差に見えますが、ここは少し気をつけて見るところです。</p>
+      <p>左の90問には「ポアンカレ予想」のような、1問で何十年分もの価値がある<b>超大物</b>が入っています。右の230問の多くは「エルデシュ問題」という1000問以上ある問題集の問題で、小さなものも多く、<b>「じつはもう誰かが解いていた論文をAIが見つけた」</b>というものもたくさんありました。</p>
+      <p>たとえるなら、<mark>エベレスト登頂1回と、近所の山の登頂1回を同じ「1回」と数えている</mark>ようなグラフです。それでも、AIが数学を手伝うスピードが急に上がっているのは本当で、今回のリーマン予想はまさにエベレスト級です。</p>
+    </div>
+    <p class="mom"><b>おとな向けメモ：</b>エルデシュ問題サイトを運営するトーマス・ブルーム氏は、2026年8月時点でAIが解いた「本当に手ごわい」エルデシュ問題は3〜5問程度とおおまかに見積もっていました。数の比較より、超大型の問題が動き始めたことのほうが重要なニュースです。</p>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <div class="sec-head"><span class="pnum">17</span><h2>家族で話してみよう</h2></div>
+    <ol class="qs card" style="padding:18px 20px 18px 2.4em">
+      <li>101は素数かな？ ふるいの考え方で調べてみよう。（ヒント：2、3、5、7で割ってみる）</li>
+      <li>証明を「コンピュータがチェック」したら、それで100%安心？ 人間が理解することは、なぜ大事なんだろう？</li>
+      <li>AIと人がいっしょに見つけた発見は、だれの手がらになると思う？</li>
+      <li>もしAIがもっと速く数学を解くようになったら、数学者の仕事はどう変わるかな？</li>
+    </ol>
+  </section>
+
+  <section class="sources">
+    <h3 style="font-size:1rem">出典（2026年11月30日に確認）</h3>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis">Wikipedia: Alpöge's proof of the Riemann hypothesis</a></li>
+      <li><a href="https://gigazine.net/news/20261122-anthropic-claude-said-riemann-hypothesis-solved/">GIGAZINE: Anthropicの研究者がClaudeとともにリーマン予想を証明したと発表</a></li>
+      <li><a href="https://forbesjapan.com/articles/detail/108708">Forbes JAPAN: Claude、リーマン予想を証明か 数学者の解説</a></li>
+      <li><a href="https://news.yahoo.co.jp/expert/articles/3a9d1a291dbbc6ab13446802557bb398b48efd8c">Yahoo!ニュース エキスパート: いま「確か」なことと「未確定」なこと</a></li>
+      <li><a href="https://techcrunch.com/2026/08/11/an-unreleased-anthropic-model-made-progress-on-one-of-maths-biggest-unsolved-problems/">TechCrunch: 2026年8月の部分的な成果</a></li>
+      <li><a href="https://www.scientificamerican.com/article/ai-uncovers-solutions-to-erdos-problems-moving-closer-to-transforming-math/">Scientific American: AIとエルデシュ問題</a></li>
+      <li><a href="https://epoch.ai/latest/announcing-frontiermath-erdos">Epoch AI: FrontierMath Erdős</a></li>
+    </ul>
+  </section>
+
+  <footer>このレポートはAIのClaudeが作りました。ニュースに出てくるのと同じ名前のAIなので、内容は出典で確かめながら読んでください。</footer>
+</div>
+
+<script>
+(function () {
+  var N = 100, grid = document.getElementById('sieve'), msg = document.getElementById('msg');
+  var stepBtn = document.getElementById('step'), allBtn = document.getElementById('all');
+  var cells = [], state, cur;
+  for (var i = 1; i <= N; i++) { var d = document.createElement('div'); d.textContent = i; grid.appendChild(d); cells[i] = d; }
+  function reset() {
+    state = []; cur = 1;
+    for (var i = 1; i <= N; i++) { state[i] = 0; cells[i].className = i === 1 ? 'one' : ''; }
+    msg.textContent = '1は素数ではないので、さいしょから外しておくよ。「つぎの素数でふるう」を押してね。';
+    stepBtn.disabled = allBtn.disabled = false;
+  }
+  function finish() {
+    for (var i = 2; i <= N; i++) if (!state[i]) { state[i] = 1; cells[i].className = 'p'; }
+    cells.forEach(function (c) { c && c.classList.remove('now'); });
+    msg.textContent = 'できあがり！ 100までに残った素数は25個です。';
+    stepBtn.disabled = allBtn.disabled = true;
+  }
+  function step() {
+    var p = cur + 1; while (p <= N && state[p]) p++;
+    cells.forEach(function (c) { c && c.classList.remove('now'); });
+    if (p * p > N) { finish(); return; }
+    state[p] = 1; cells[p].className = 'p now'; cur = p;
+    var n = 0;
+    for (var m = p * p; m <= N; m += p) if (!state[m]) { state[m] = 2; cells[m].className = 'x'; n++; }
+    msg.textContent = p + ' は素数！ ' + p + ' の倍数を ' + n + ' 個消したよ。';
+    if ((p + 1) * (p + 1) > N) { var q = p + 1; while (q <= N && state[q]) q++; if (q * q > N) msg.textContent += ' もう一回押すと完成！'; }
+  }
+  stepBtn.addEventListener('click', step);
+  allBtn.addEventListener('click', function () { while (!stepBtn.disabled) step(); });
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
