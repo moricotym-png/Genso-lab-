@@ -205,6 +205,19 @@ footer { font-size: 0.85rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+th { font-family: var(--f-display); font-weight: 700; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+th.r, td.r { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.steps > div { flex: 1 1 110px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.steps span { font-family: var(--f-num); font-size: 0.85rem; color: var(--muted); }
+.steps b { font-size: 1.25rem; }
+.steps .goal { background: var(--prime-bg); border-color: var(--prime); }
+.steps .goal span { font-family: var(--f-body); color: var(--prime-ink); }
+
 /* 印刷・PDF */
 @page { size: A4; margin: 14mm 12mm; }
 @media print {
@@ -216,7 +229,7 @@ footer { font-size: 0.85rem; color: var(--muted); }
   body { background: #fff; font-size: 12.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { padding: 0; gap: 26px; max-width: none; }
   .controls, .seg, .tip { display: none !important; }
-  figure, .note, .status, .three, .big-q, .tl li, .wave-pair, .formula, .sieve-ui, .story .line { break-inside: avoid; }
+  figure, .note, .status, .three, .big-q, .tl li, .wave-pair, .formula, .sieve-ui, .story .line, .steps, table { break-inside: avoid; }
   .sec-head { break-after: avoid; }
   .sources a { color: var(--ink); }
 }
@@ -225,24 +238,35 @@ footer { font-size: 0.85rem; color: var(--muted); }
 <div class="wrap">
 
   <header class="hero">
-    <div class="eyebrow">2026.11.30 ・ SPECIAL REPORT</div>
+    <div class="eyebrow">2026.12.01 ・ SPECIAL REPORT</div>
     <h1>はるかちゃんへの<br>スペシャルレポート</h1>
     <p class="to">素数のなぞは、宇宙のなぞとつながっている？</p>
-    <p class="lead">167年間だれにも解けなかった「リーマン予想」が、いま解かれようとしています。その問題をたどっていくと、素数の並び方と、原子の中の世界のルールがそっくりだという、ふしぎな話に行きつきます。今日いっしょに聞いた講座をもとにまとめました。</p>
+    <p class="lead">167年間だれにも解けなかった数学の「ラスボス」、リーマン予想が、いま解かれようとしています。素数の数え方から始めて、ゼータ関数、零点、そして素数と原子の世界がそっくりだというふしぎな話まで、一歩ずつたどります。</p>
     <div class="primes-strip" aria-label="素数の例">
       <span>2</span><span>3</span><span>5</span><span>7</span><span>11</span><span>13</span><span>17</span><span>19</span><span>23</span><span>29</span><span>31</span><span>37</span><span>41</span><span>43</span><span>47</span>
     </div>
-    <p class="who">うすい文字の「おとな向けメモ」は飛ばしてもOKです。</p>
+    <p class="who">うすい文字の「おとな向けメモ」は飛ばしてもOKです。もとにしたのは、11月29日のシンギュラリティ講座と、リーマン予想のニュースを解説したYouTube動画です。</p>
   </header>
 
   <!-- 2 -->
   <section>
-    <div class="sec-head"><span class="pnum">2</span><h2>素数は「数の原子」</h2></div>
+    <div class="sec-head"><span class="pnum">2</span><h2>数学のラスボスが倒された？</h2></div>
+    <div class="body">
+      <p>2026年11月20日、「リーマン予想が解けた」という発表がありました。</p>
+      <p>リーマン予想は、解いたら100万ドル（約1億6000万円）がもらえる<b>「ミレニアム懸賞問題」</b>7問のひとつです。7問のうち解かれていたのは、ペレルマンという数学者が解いた「ポアンカレ予想」だけでした。その中でもリーマン予想は<mark>いちばんむずかしい問題</mark>と言われてきた、まさに数学のラスボスです。</p>
+      <p>リーマン予想が出されたのは1859年。日本はまだ江戸時代でした。そこから167年、世界中の数学者が挑んでは、はね返されてきました。</p>
+    </div>
+    <div class="note">今回は、AI「Claude」を作っている会社 Anthropic の数学者が、Claude といっしょに解いたと発表しました。<b>プロの数学者とAIがチームを組んで、ラスボスに挑んだ</b>のです。</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="sec-head"><span class="pnum">3</span><h2>素数は「数の原子」</h2></div>
     <div class="body">
       <p><b>1とその数自身でしか割り切れない、2以上の数</b>が素数です。6は2×3に分けられるので素数ではありません。7はどうやっても分けられないので素数です。</p>
-      <p>どんな数も、素数のかけ算で作れます。物質が原子でできているように、<mark>数は素数でできている</mark>のです。</p>
-      <p class="formula">12 = 2×2×3　 30 = 2×3×5　 2026 = 2×1013</p>
-      <p>今年の 2026 は、2 と 1013 のかけ算です。1013 はそれ以上分けられない素数です。</p>
+      <p>2以上のどんな数も、素数のかけ算で作れます。しかも作り方は<b>1通りだけ</b>です。物質が原子でできているように、<mark>数は素数でできている</mark>のです。</p>
+      <p class="formula">12 = 2×2×3　 35 = 5×7　 2026 = 2×1013</p>
+      <p>ところが素数は、2, 3, 5, 7, 11… と、どこに出てくるのか決まりがないように見えます。113 の次の素数は 127 で、あいだの13個の数には素数が1つもありません。かと思えば、137 と 139 のように、ほとんどとなり同士で出てくることもあります。</p>
     </div>
     <div class="card sieve-ui">
       <h3>やってみよう：エラトステネスのふるい</h3>
@@ -257,42 +281,157 @@ footer { font-size: 0.85rem; color: var(--muted); }
     </div>
   </section>
 
-  <!-- 3 -->
+  <!-- 5 -->
   <section>
-    <div class="sec-head"><span class="pnum">3</span><h2>近くで見るとでたらめ、遠くで見るとなめらか</h2></div>
+    <div class="sec-head"><span class="pnum">5</span><h2>1つ1つはきまぐれ、まとめて数えるとルールがある</h2></div>
     <div class="body">
-      <p>素数の出てき方には決まった間かくがありません。2と3はとなり同士なのに、89の次の素数は97で、8もあいています。<b>近くで見ると、でたらめ</b>です。</p>
-      <p>ところが、「ここまでに素数がいくつあったか」を数えてグラフにすると、<b>遠くから見ると、なめらか</b>な線になります。</p>
+      <p>そこで数学者たちは、素数を1つずつ追いかけるのをやめて、<b>「ある数までに素数が全部で何個あるか」</b>を数えることにしました。</p>
+    </div>
+    <div class="tbl-wrap card" style="padding:8px 14px">
+      <table>
+        <thead><tr><th>ここまでに</th><th class="r">素数の数</th><th class="r">割合</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1,000</td><td class="r">168</td><td class="r">約6個に1個</td></tr>
+          <tr><td class="num">100万</td><td class="r">78,498</td><td class="r">約13個に1個</td></tr>
+          <tr><td class="num">10億</td><td class="r">50,847,534</td><td class="r">約20個に1個</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="body">
+      <p>数が大きくなるほど、素数はだんだん<b>レアキャラ</b>になっていきます。大きい数ほど、割り切れるかもしれない小さい数がたくさんあるからです。</p>
+      <p>ドイツの数学者<b>ガウス</b>は、若いころに、このまばらになり方にルールがあることに気づきました。「x までの素数の数は、だいたい x ÷ log x 個」というルールです（<ruby>素数定理<rt>そすうていり</rt></ruby>）。log は「数が大きくなるほど増え方がゆっくりになる」計算です。</p>
+      <p>ガウスはさらに、もっと正確な式（Li(x)）も見つけています。本物の数とくらべてみましょう。</p>
+    </div>
+    <div class="tbl-wrap card" style="padding:8px 14px">
+      <table>
+        <thead><tr><th>ここまでに</th><th class="r">本物</th><th class="r">x÷log x</th><th class="r">ずれ</th><th class="r">Li(x)</th><th class="r">ずれ</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1,000</td><td class="r">168</td><td class="r">145</td><td class="r">約14%</td><td class="r">178</td><td class="r">10個</td></tr>
+          <tr><td class="num">100万</td><td class="r">78,498</td><td class="r">72,382</td><td class="r">約8%</td><td class="r">78,628</td><td class="r">130個</td></tr>
+          <tr><td class="num">10億</td><td class="r">50,847,534</td><td class="r">48,254,942</td><td class="r">約5%</td><td class="r">50,849,235</td><td class="r">1,701個</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="body">
+      <p>10億までの5000万個以上の素数のうち、ずれはたったの1701個。<mark>1つ1つはきまぐれなのに、全体で見るとちゃんとルールに従っている</mark>のです。1896年には、数が大きくなるほどこの式が本物にどんどん近づいていくことが証明されました。</p>
+      <p>でも、ずれはどうしても少し残ります。<b>このずれの大きさを決めているのが、リーマン予想に出てくる「零点」</b>です。ここから、その零点の正体を3つのキーワードで見ていきます。</p>
     </div>
     <figure class="card chart">
       <h3>素数の数をグラフにすると</h3>
       <div class="chart-top">
-        <div class="legend"><span><i></i>本当の素数の数</span><span><i class="est"></i>計算による予想（x ÷ log x）</span></div>
+        <div class="legend"><span><i></i>本当の素数の数</span><span><i class="est"></i>ガウスの予想（x ÷ log x）</span></div>
         <div class="seg" role="group" aria-label="グラフの範囲">
           <button data-n="100">100まで</button><button data-n="1000" aria-pressed="true">1000まで</button><button data-n="10000">1万まで</button>
         </div>
       </div>
       <div class="plot" id="piPlot"><svg id="piSvg" viewBox="0 0 640 360" role="img" aria-label="xまでの素数の数と、その予想値のグラフ"></svg><div class="tip" id="piTip" hidden></div></div>
-      <figcaption class="cap">青い線は、素数が1つ見つかるたびに1段上がる階段です。画面ではグラフを指でなぞると数が出ます。オレンジ色のすき間が予想との「ずれ」で、<b>このずれがどこまで大きくなるか</b>を決めるのがリーマン予想です。</figcaption>
+      <figcaption class="cap">青い線は、素数が1つ見つかるたびに1段上がる階段です。画面ではグラフを指でなぞると数が出ます。オレンジ色のすき間が予想との「ずれ」です。</figcaption>
     </figure>
-  </section>
-
-  <!-- 5 -->
-  <section>
-    <div class="sec-head"><span class="pnum">5</span><h2>数の「地図」と、ゼータ関数の地形</h2></div>
-    <div class="body">
-      <p>ふつうの数は、1本の線の上に並んでいます。東西の位置だけが決まっているイメージです。</p>
-      <p>数学には、これに南北の方向も加えた<b><ruby>複素数<rt>ふくそすう</rt></ruby></b>という数があります。数が「線」から「地図」に広がるのです。</p>
-      <p>1859年、ドイツの数学者<b>ベルンハルト・リーマン</b>は、この地図の上に素数の秘密をにぎる関数を見つけました。<b>ゼータ関数</b>です。地図のある地点を入れると、その場所の「標高」が出てくる地形図のようなものです。</p>
-      <p>この地形には、標高がちょうど 0 になる<b>「穴」</b>がたくさんあります。この穴を<ruby>零点<rt>れいてん</rt></ruby>といいます。</p>
-    </div>
   </section>
 
   <!-- 7 -->
   <section>
-    <div class="sec-head"><span class="pnum">7</span><h2>リーマン予想：穴はぜんぶ一直線に並ぶ</h2></div>
+    <div class="sec-head"><span class="pnum">7</span><h2>キーワード①　ゼータ関数は「ただの足し算」</h2></div>
     <div class="body">
-      <p>リーマンは、<mark>「穴は1つ残らず、東西の位置が 1/2 の一直線の上に並んでいる」</mark>と予想しました。これがリーマン予想です。</p>
+      <p>リーマン予想の問題文は、こうです。</p>
+      <p class="formula" style="font-family:var(--f-display)">ゼータ関数の自明でない零点の実部は、すべて 1/2 である</p>
+      <p>呪文のようですが、<b>「ゼータ関数」「零点」「実部」</b>の3つのキーワードが分かれば読めるようになります。</p>
+      <p>ゼータ関数は、名前はいかついですが、中身は<b>ただの足し算</b>です。</p>
+      <p class="formula">ζ(s) = 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + …（無限に続く）</p>
+      <p>s に 2 を入れると、1 + 1/4 + 1/9 + 1/16 + … になります。無限に足すのだから無限に大きくなりそうですが、答えは<mark>約 1.645</mark>に落ち着きます。足す数がどんどん小さくなるので、後ろのほうはいくら足してもほとんど増えないのです。s に 4 を入れると約 1.082 になります。</p>
+      <p>ところが s に 1 を入れた 1 + 1/2 + 1/3 + 1/4 + … は、ゆっくりですが<b>いつまでも大きくなり続けます</b>。この足し算で答えが出るのは、s が 1 より大きいときだけです。</p>
+    </div>
+    <figure class="card chart fig">
+      <h3>足していくと、どうなる？</h3>
+      <div class="legend"><span><i></i>s = 2：1 + 1/4 + 1/9 + …</span><span><i class="or"></i>s = 1：1 + 1/2 + 1/3 + …</span></div>
+      <svg id="zsum" viewBox="0 0 640 300" role="img" aria-label="s=2の足し算は1.645に落ち着き、s=1の足し算は増え続けるグラフ"></svg>
+      <figcaption class="cap">横は足した数の個数（100個まで）。s=2 は 1.645 の線にぴたりと止まりますが、s=1 は止まらずに上がり続けます（1000個足すと約7.49、もっと足せばいくらでも大きくなります）。</figcaption>
+    </figure>
+    <div class="body">
+      <h3>足し算が、素数のかけ算に変身する</h3>
+      <p>このゼータ関数は、<b>素数だけを使ったかけ算</b>に書き直すことができます。</p>
+      <p class="formula">ζ(2) = 4/3 × 9/8 × 25/24 × 49/48 × …</p>
+      <p>分子の 4, 9, 25, 49 は、素数 2, 3, 5, 7 をそれぞれ2回かけた数です。分母はそこから 1 を引いた数です。素数1つにつき、分数が1つできています。</p>
+    </div>
+    <div class="steps" aria-label="かけ算を進めると1.645に近づく">
+      <div><span>× 4/3</span><b class="num">1.333</b></div>
+      <div><span>× 9/8</span><b class="num">1.500</b></div>
+      <div><span>× 25/24</span><b class="num">1.563</b></div>
+      <div><span>× 49/48</span><b class="num">1.595</b></div>
+      <div class="goal"><span>素数を増やすと</span><b class="num">→ 1.645</b></div>
+    </div>
+    <div class="body">
+      <p>見た目はまったくちがうのに同じ答えになるのは、<b>どんな数も素数のかけ算で1通りに作れる</b>からです。かけ算をばらしていくと、素数の組み合わせが1通りずつ全部出てきて、すべての数を1回ずつ並べた足し算とぴったり同じになります。</p>
+      <p>つまり、<mark>ゼータ関数の中には、素数の情報がまるごと詰まっている</mark>のです。</p>
+    </div>
+    <p class="mom"><b>おとな向けメモ：</b>この書きかえは「オイラー積」と呼ばれ、ζ(s) = Π 1/(1 − p⁻ˢ) です。ζ(2) = π²/6 ≈ 1.6449 を示したのもオイラーです。</p>
+  </section>
+
+  <!-- 11 -->
+  <section>
+    <div class="sec-head"><span class="pnum">11</span><h2>キーワード②　零点は「0になる場所」</h2></div>
+    <div class="body">
+      <p><b><ruby>零点<rt>れいてん</rt></ruby></b>とは、ゼータ関数の答えがちょうど 0 になる s のことです。</p>
+      <p>0 になる場所を調べると何が分かるのでしょう。中学校で習う式を例にします。x² − 5x + 6 は、x に 2 か 3 を入れると 0 になります。0 になる場所が 2 と 3 だと分かれば、この式は (x − 2)(x − 3) と書けます（<ruby>因数分解<rt>いんすうぶんかい</rt></ruby>）。<mark>0 になる場所には、その式の正体が詰まっている</mark>のです。</p>
+      <p>ゼータ関数には素数の情報が詰まっているので、その零点を調べることは、素数のなぞに迫ることになります。リーマンは、きまぐれな素数を直接調べるかわりに、<b>「零点はどこにあるか」という問題に置きかえた</b>のです。これがリーマンの画期的なアイデアでした。</p>
+      <h3>でも、足し算は 0 にならない</h3>
+      <p>ここで問題があります。ゼータ関数の足し算は、プラスの数を足していくだけなので、0 にはなりません。そこで使うのが<b>「<ruby>解析接続<rt>かいせきせつぞく</rt></ruby>」</b>という技です。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">解析接続ってなに？</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>x に入れる数</th><th>1 + x + x² + x³ + …</th><th>1 ÷ (1 − x)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1/2</td><td>1 + 1/2 + 1/4 + … → <b>2</b></td><td><b>2</b>（同じ！）</td></tr>
+            <tr><td class="num">3</td><td>1 + 3 + 9 + 27 + … → 無限に大きくなる</td><td><b>−1/2</b>（答えが出る）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.93rem;margin-top:10px">−1 と 1 のあいだでは、2つの式はいつも同じ答えになります。そこで右の式を使うと、左の足し算では答えが出なかった場所でも答えが出せます。このように、<b>同じ性質を持つ別の式に乗りかえて、使える範囲を広げる</b>のが解析接続です。</p>
+      <p style="font-size:.93rem;margin-top:8px">好きかってに広げているわけではありません。元の式となめらかにつながる広げ方は<b>1通りしかない</b>ことが証明されています。</p>
+    </div>
+    <div class="body">
+      <p>ゼータ関数も解析接続で広げると、s = 1 の1か所をのぞいて、どんな数を入れても答えが出るようになります。たとえば s = 0.5 では、足し算では答えが出ませんでしたが、広げた関数では約 −1.46 になります。</p>
+      <p>こうして数直線の上を探すと、s が <b>−2, −4, −6, …</b> のときにゼータ関数は 0 になります。なぜそこで 0 になるのか理由がはっきり分かっているので、これを<b>「自明な零点」</b>と呼びます（自明＝分かりきっている）。</p>
+      <p>問題文に出てくる<b>「自明でない零点」</b>は、これとは別にあります。でも、数直線の上には見つかりません。いったいどこにあるのでしょう。</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section>
+    <div class="sec-head"><span class="pnum">13</span><h2>キーワード③　実部は「地図の東西の位置」</h2></div>
+    <div class="body">
+      <p>ふつうの数は、プラスでもマイナスでも、2回かけると必ず 0 以上になります（3×3 = 9、(−3)×(−3) = 9）。そこで数学者は、<b>2回かけると −1 になる数</b>を新しく考えて、i と書くことにしました。</p>
+      <p>「ない数を勝手に作っていいの？」と思うかもしれません。でも「マイナス3個のリンゴ」も、だれも見たことがないのに、借金や気温を表すのに便利に使っていますね。数は人間が発明した道具なので、役に立つなら作ってかまいません。実際、スマホの通信や家に届く電気の計算にも i を使った数が欠かせません。</p>
+      <p>3 + 2i のように、ふつうの数と i の数を足した数を<b><ruby>複素数<rt>ふくそすう</rt></ruby></b>といいます。複素数は、<mark>地図の上の地点</mark>のように表せます。3 + 2i は「東に3、北に2」の地点です。</p>
+    </div>
+    <figure class="card fig">
+      <svg viewBox="0 0 640 280" role="img" aria-label="複素数3+2iを、東に3北に2の地点として表した図">
+        <g id="cgrid"></g>
+        <line class="axis" x1="60" y1="230" x2="600" y2="230"/>
+        <line class="axis" x1="140" y1="20" x2="140" y2="250"/>
+        <text class="ink" x="604" y="226" text-anchor="end" style="font-size:14px">東西（実部）</text>
+        <text class="ink" x="148" y="34" style="font-size:14px">北南（虚部）</text>
+        <line x1="140" y1="230" x2="380" y2="230" stroke="var(--c-orange)" stroke-width="4"/>
+        <line x1="380" y1="230" x2="380" y2="70" stroke="var(--c-blue)" stroke-width="4"/>
+        <circle cx="380" cy="70" r="9" fill="var(--prime)" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="ink" x="394" y="64" style="font-size:16px">3 + 2i</text>
+        <text x="260" y="252" text-anchor="middle" style="fill:var(--c-orange);font-family:var(--f-body);font-weight:700">東に3（実部）</text>
+        <text x="390" y="156" style="fill:var(--c-blue);font-family:var(--f-body);font-weight:700">北に2（虚部）</text>
+      </svg>
+      <figcaption class="cap">横の位置を「実部」、縦の位置を「虚部」といいます。問題文の「実部が 1/2」は、<b>東西の位置が 0.5</b> という意味です。</figcaption>
+    </figure>
+  </section>
+
+  <!-- 17 -->
+  <section>
+    <div class="sec-head"><span class="pnum">17</span><h2>リーマン予想：零点はぜんぶ一直線に並ぶ</h2></div>
+    <div class="body">
+      <p>自明でない零点は、この複素数の地図の上にあります。ゼータ関数を、地点を入れるとその場所の「標高」が出てくる地形図だと思うと、零点は標高がちょうど 0 になる<b>「穴」</b>です。</p>
+      <p>分かっているのは、穴がすべて<b>東西の位置が 0 から 1 までの帯の中</b>にあること、そして穴が無限にあることです。実際に見つかった穴を見てみると、</p>
+      <p class="formula">0.5 + 14.13i　 0.5 + 21.02i　 0.5 + 25.01i　 …</p>
+      <p>東西の位置が、ぜんぶ 0.5 です。0.3 や 0.8 にあってもよさそうなのに、なぜか帯のど真ん中の一直線に並んでいます。リーマンは、<mark>「自明でない零点は、1つ残らず東西の位置 1/2 の一直線の上にある」</mark>と予想しました。これがリーマン予想です。</p>
     </div>
     <figure class="card fig">
       <svg viewBox="0 0 640 300" role="img" aria-label="ゼータ関数の零点が、実部1/2の線の上にならんでいる図">
@@ -321,17 +460,22 @@ footer { font-size: 0.85rem; color: var(--muted); }
         <text x="56" y="140" style="font-family:var(--f-body);font-size:13px">0〜1の帯の中に</text>
         <text x="56" y="160" style="font-family:var(--f-body);font-size:13px">あるのは分かっていた</text>
       </svg>
-      <figcaption class="cap">黄色い点が本物の穴の位置です（下から9個。数字は南北の「高さ」）。コンピュータで10兆個以上の穴を調べて、例外は0個でした。でも穴は無限にあるので、「ぜんぶそう」と言うには証明が必要です。</figcaption>
+      <figcaption class="cap">黄色い点が本物の穴の位置です（下から9個。数字は北南の「高さ」）。</figcaption>
     </figure>
-    <p class="mom"><b>おとな向けメモ：</b>ζ(s) = 1 + 1/2ˢ + 1/3ˢ + … を複素数に広げた関数で、「自明でない零点の実部はすべて 1/2」という主張です。クレイ数学研究所の懸賞金100万ドルの「ミレニアム問題」のひとつです。</p>
+    <div class="note"><b>10兆個も調べたのに、なぜ証明が必要？</b>　コンピュータで最初の10兆個の穴を調べて、ぜんぶ一直線の上にありました。でも穴は無限にあるので、10兆個が合っていても、次の1個が外れない保証にはなりません。必要なのは「無限の先まで絶対に外れない」と言い切れる理由です。その理由を、167年間だれも見つけられませんでした。</div>
   </section>
 
-  <!-- 11 -->
+  <!-- 19 -->
   <section>
-    <div class="sec-head"><span class="pnum">11</span><h2>穴1つが、波1本を生む</h2></div>
+    <div class="sec-head"><span class="pnum">19</span><h2>零点は、素数の「ずれ」の設計図</h2></div>
     <div class="body">
-      <p>リーマンのすごい発見はここからです。<b>穴の1つ1つが、自分だけの「波」を持っている</b>のです。穴の高さが高いほど、細かく揺れる波になります。</p>
-      <p>そして、その波を次々に足していくと、なんと<mark>素数の階段が浮かび上がってきます</mark>。</p>
+      <p>では、穴が一直線に並んでいると何がうれしいのでしょう。</p>
+      <p>リーマンは、素数と零点の結びつきを式にしました。ざっくり言うと、</p>
+      <p class="formula" style="font-family:var(--f-display)">本物の素数の数 ＝ ガウスの式 − 零点1個1個から決まる分をぜんぶ足したもの</p>
+      <p>つまり、ガウスの式と本物とのずれは、<b>零点の位置で決まる</b>のです。零点が1/2の線から外れていると、その分ずれが大きくなります。逆に、<mark>零点がぜんぶ一直線に並んでいれば、ずれは小さな範囲にきっちりおさまります</mark>。リーマン予想が正しければ、ずれがどこまでにおさまるか、その上限まで決まることが証明されています。</p>
+      <p>リーマン予想は、見た目は「穴がどこにあるか」の話です。でも本当に言っているのは、<b>「素数の数は、おどろくほど正確に言い当てられる」</b>ということなのです。</p>
+      <h3>穴1つが、波1本を生む</h3>
+      <p>リーマンの式では、穴の1つ1つが自分だけの<b>「波」</b>を持っています。その波を足していくと、なんと素数の階段が浮かび上がってきます。</p>
     </div>
     <figure class="card chart">
       <h3>波を足すと、素数の階段が現れる</h3>
@@ -342,14 +486,14 @@ footer { font-size: 0.85rem; color: var(--muted); }
       </div>
       <figcaption class="cap">横は数（2〜62）、縦はそこまでの素数の数。本物の穴の高さを使ってこのレポートで計算しました。波が5本だとおおまかですが、30本にすると階段の角までそっくりになります。素数の並びは、穴の波でできた「音楽」のようなものです。</figcaption>
     </figure>
-    <p class="mom"><b>おとな向けメモ：</b>リーマンの明示公式 π(x) ≈ R(x) − Σ R(x^ρ) を、最初の5個・30個の零点 ρ で計算したものです（R はリーマンの R 関数）。零点がすべて実部 1/2 にあれば、どの波も同じ大きさにそろい、素数の「ずれ」がいちばん小さくおさまります。</p>
+    <p class="mom"><b>おとな向けメモ：</b>グラフはリーマンの明示公式 π(x) ≈ R(x) − Σ R(x^ρ) を最初の5個・30個の零点 ρ で計算したものです。リーマン予想が正しければ、|π(x) − Li(x)| は √x · log x 程度におさまります。</p>
   </section>
 
-  <!-- 13 -->
+  <!-- 23 -->
   <section>
-    <div class="sec-head"><span class="pnum">13</span><h2>1972年、お茶の時間の大発見</h2></div>
+    <div class="sec-head"><span class="pnum">23</span><h2>1972年、お茶の時間の大発見</h2></div>
     <div class="body">
-      <p>穴の並び方を調べると、<b>でたらめでも、等間かくでもありません</b>。おたがいに<mark>「近づきすぎない」</mark>という、ふしぎなクセがあります。</p>
+      <p>穴の並び方をくわしく調べると、<b>でたらめでも、等間かくでもありません</b>。おたがいに<mark>「近づきすぎない」</mark>という、ふしぎなクセがあります。</p>
     </div>
     <div class="card story">
       <h3>舞台：アメリカ・プリンストン高等研究所</h3>
@@ -370,9 +514,9 @@ footer { font-size: 0.85rem; color: var(--muted); }
     <div class="note"><b>原子核のエネルギーって？</b>　原子の中心にある原子核は、決まった「段」のエネルギーしか取れません。中性子をぶつけると、その段のエネルギーのときだけ強く吸い込まれます。その段と段の間かくも、やっぱり「近づきすぎない」のです。この一致は<b>モンゴメリー・ダイソン現象</b>と呼ばれています。</div>
   </section>
 
-  <!-- 17 -->
+  <!-- 29 -->
   <section>
-    <div class="sec-head"><span class="pnum">17</span><h2>宇宙のどこかにある「楽器」？</h2></div>
+    <div class="sec-head"><span class="pnum">29</span><h2>宇宙のどこかにある「楽器」？</h2></div>
     <div class="body">
       <p>ギターの弦は、長さと張り方が決まると、出る音の高さが決まります。量子の世界でも、原子のエネルギーの段は、ある種の「楽器」が出す音の高さとして決まります。</p>
       <p>数学者のヒルベルトとポリアは、<b>「リーマン予想の穴の高さも、どこかにある楽器の音の高さなのではないか」</b>と考えたと言われています。そんな楽器が見つかれば、穴がぜんぶ一直線に並ぶ理由も説明できるからです（ヒルベルト・ポリアの予想）。</p>
@@ -389,41 +533,49 @@ footer { font-size: 0.85rem; color: var(--muted); }
     <p class="mom"><b>おとな向けメモ：</b>量子力学ではエネルギー準位はエルミート作用素の固有値で、固有値は必ず実数になります。零点の高さがそういう作用素の固有値として表せれば、リーマン予想が従う、というのがヒルベルト・ポリアの発想です。そのような作用素はまだ見つかっていません。</p>
   </section>
 
-  <!-- 19 -->
+  <!-- 31 -->
   <section>
-    <div class="sec-head"><span class="pnum">19</span><h2>2026年、ついに解かれつつある</h2></div>
+    <div class="sec-head"><span class="pnum">31</span><h2>2026年、ついに解かれつつある</h2></div>
     <ol class="tl card" style="padding:4px 20px">
       <li><span class="d">1859年</span><div>リーマンが予想を発表。そこから167年、世界中の数学者が挑戦しても解けませんでした。</div></li>
-      <li><span class="d">1972年</span><div>モンゴメリーとダイソンが、素数と原子核の不思議な一致に気づきます。</div></li>
-      <li><span class="d">2026年8月</span><div>AnthropicというAI会社のAI「Claude」が、「一直線の上にあると証明できている穴の割合」の記録を伸ばしました。</div></li>
-      <li><span class="d">2026年11月20日</span><div>数学者の<b>レベント・アルポゲさん</b>が、Claudeといっしょにリーマン予想を証明したと発表しました。</div></li>
-      <li><span class="d">11月21日</span><div>証明をチェックするソフト「Lean」を作っている人たちが、「コンピュータで確認した。正しい」と発表しました。</div></li>
+      <li><span class="d">1972年</span><div>モンゴメリーとダイソンが、素数と原子核のふしぎな一致に気づきます。</div></li>
+      <li><span class="d">2026年10月6日</span><div>数学者<b>レベント・アルポゲさん</b>とClaudeが、最初の手がかりをつかみます。</div></li>
+      <li><span class="d">11月16日</span><div>証明にたどり着きます。手がかりから<b>わずか41日</b>でした。</div></li>
+      <li><span class="d">11月20日</span><div>アルポゲさんが4ページのメモを公開し、「Claudeといっしょにリーマン予想の証明を見つけたと考えている」と発表しました。</div></li>
+      <li><span class="d">11月21日</span><div>証明をチェックするソフト「Lean」と、その数学ライブラリを運営する2つの団体が、「証明は正しい」と発表しました。</div></li>
+      <li><span class="d">11月25日</span><div>1700万行あった証明を、ずっと短くした版が公開されました。</div></li>
     </ol>
     <div class="body">
-      <p>今回の証明は、ふつうの論文ではなく、<b>Lean（リーン）</b>というプログラムの言葉で書かれています。Leanは、証明の1行1行が正しいかをコンピュータがすべてチェックしてくれる道具です。最初の証明は1700万行もありました。</p>
+      <p>アルポゲさんは学生のころから、何十年かけてでもこの問題に挑むつもりで準備を続けてきた数学者です。今回は、証明の大まかな方針をアルポゲさんが立て、そこから先はClaudeが進めたそうです。アルポゲさんはそのときの様子を<b>「Claudeは私をはるかに追い越した。飛び、踊り、きらめいた」</b>と書いています。</p>
+      <h3>証明は「プログラム」で書かれている</h3>
+      <p>今回の証明は、ふつうの論文ではなく、<b>Lean（リーン）</b>というコンピュータ用の言葉で書かれています。Leanは、証明の1行1行を機械が検査する仕組みで、途中に1か所でも論理のとびがあれば通りません。最初に公開された証明は<b>1700万行</b>もありました。</p>
     </div>
     <div class="status">
       <div class="s"><span class="pill ok">すんだ</span><b>コンピュータのチェック</b><p>Leanで全部の行が正しいと確認された</p></div>
-      <div class="s"><span class="pill wait">まだ</span><b>人が読める説明</b><p>数学者が「なぜ正しいか」を理解できる論文はまだない</p></div>
-      <div class="s"><span class="pill wait">まだ</span><b>正式なみとめ</b><p>懸賞金を出す研究所は、11月21日時点でまだ「未解決」としている</p></div>
+      <div class="s"><span class="pill wait">まだ</span><b>人間の理解</b><p>人間の言葉に直すと25万ページ以上。最初から最後まで読み通した数学者はまだいない</p></div>
+      <div class="s"><span class="pill wait">まだ</span><b>懸賞金</b><p>正式な出版、出版から2年以上、世界の数学者に広く認められる、の3条件が必要</p></div>
     </div>
-    <div class="note warn"><b>だから「解かれつつある」</b>　コンピュータは「正しい」と言っていますが、人間が中身を理解するのはこれからです。素数と原子核がなぜ同じ式に従うのか、という大きななぞが証明の中から見えてくるかどうかも、これからの楽しみです。</div>
-    <p class="mom"><b>おとな向けメモ：</b>アルポゲ氏はAnthropic所属で、同じ方法で一般化リーマン予想（ディリクレL関数）も解けたとしています。講座（11/29）では、AIによって数学の未解決問題の解決が急に増えていることも紹介されていました（2000年からの25年で約90問、AI登場後の14か月で約230問）。ただし小さな問題も多く含んだ数なので、大きさのちがう問題を同じ1問として数えている点には注意が必要です。報道の細部は今後の続報で変わる可能性があります。</p>
+    <div class="note warn"><b>だから「解かれつつある」</b>　アルポゲさん本人も、証明は「読めない代物」で、出てくる数学をまだ全部は身につけていないと認めているそうです。<b>答え合わせはすんでいるのに、解き方を人間に分かる形で説明する作業がまだ終わっていない</b>状態です。素数と原子核がなぜ同じ式に従うのか、という大きななぞが証明の中から見えてくるかどうかも、これからの楽しみです。</div>
+    <div class="body">
+      <h3>これからの数学</h3>
+      <p>数学者の中には、「難問を自分の力で解く喜びがなくなってしまう」と不安に思う人もいます。一方で、人間だけでは何百年かけても届かなかった問題に手が届くようになり、数学が一気に前へ進むと期待する人もいます。どちらにしても、<mark>数学の歴史が変わる瞬間に、わたしたちは立ち会っている</mark>のかもしれません。</p>
+    </div>
+    <p class="mom"><b>おとな向けメモ：</b>アルポゲ氏はAnthropic所属で、同じ方法で一般化リーマン予想（ディリクレL関数）も解けたとしています。日付・行数・ページ数・本人の言葉は解説動画と報道によるもので、短縮版の行数（約30万行、約7万6000行などの報道があります）を含め、細部は今後の続報で変わる可能性があります。クレイ数学研究所は11月21日時点でリーマン予想をまだ「未解決」として掲載していました。</p>
   </section>
 
   <section class="sources">
-    <h3 style="font-size:1rem">もとにした講座と出典（2026年11月30日に確認）</h3>
+    <h3 style="font-size:1rem">もとにした講座・動画と出典（2026年12月1日に確認）</h3>
     <ul>
       <li>シンギュラリティ講座「リーマン予想とシンギュラリティ」（2026年11月29日）</li>
+      <li>YouTube のリーマン予想解説動画（2026年11月、約25分）</li>
       <li><a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge's_proof_of_the_Riemann_hypothesis">Wikipedia: Alpöge's proof of the Riemann hypothesis</a></li>
       <li><a href="https://gigazine.net/news/20261122-anthropic-claude-said-riemann-hypothesis-solved/">GIGAZINE: Anthropicの研究者がClaudeとともにリーマン予想を証明したと発表</a></li>
       <li><a href="https://forbesjapan.com/articles/detail/108708">Forbes JAPAN: Claude、リーマン予想を証明か 数学者の解説</a></li>
       <li><a href="https://news.yahoo.co.jp/expert/articles/3a9d1a291dbbc6ab13446802557bb398b48efd8c">Yahoo!ニュース エキスパート: いま「確か」なことと「未確定」なこと</a></li>
-      <li><a href="https://techcrunch.com/2026/08/11/an-unreleased-anthropic-model-made-progress-on-one-of-maths-biggest-unsolved-problems/">TechCrunch: 2026年8月の部分的な成果</a></li>
     </ul>
   </section>
 
-  <footer>このレポートはAIのClaudeが作りました。ニュースに出てくるのと同じ名前のAIなので、内容は出典で確かめながら読んでください。</footer>
+  <footer>このレポートはAIのClaudeが作りました。ニュースに出てくるのと同じ名前のAIなので、内容は出典で確かめながら読んでください。表の数字とグラフは、このレポートで計算して確かめています。</footer>
 </div>
 
 <script>
@@ -555,5 +707,25 @@ function fmt(v) { return v.toLocaleString('ja-JP'); }
   mk(svg, 'path', { d: d, fill: 'none', stroke: 'var(--c-orange)', 'stroke-width': 2.5 });
   PC.centers.forEach(function (c, k) { var dot = mk(svg, 'circle', { cx: sx(c), cy: sy(PC.dens[k]), r: 6, fill: 'var(--c-blue)', stroke: 'var(--card)', 'stroke-width': 2 }); var t = document.createElementNS(NS, 'title'); t.textContent = '距離 ' + c + ' のあたり：' + PC.dens[k]; dot.appendChild(t); });
   mk(svg, 'text', { x: sx(0.08), y: sy(0.12), class: 'ink', style: 'font-size:14px' }, '← 近づきすぎない');
+})();
+
+(function () {
+  var svg = document.getElementById('zsum'), W = 640, H = 300, L = 50, R = 120, T = 14, B = 34, n = 100;
+  var sx = function (k) { return L + (k - 1) / (n - 1) * (W - L - R); }, sy = function (v) { return H - B - v / 6 * (H - T - B); };
+  [0, 1, 2, 3, 4, 5, 6].forEach(function (v) { mk(svg, 'line', { class: 'grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }); mk(svg, 'text', { x: L - 8, y: sy(v) + 5, 'text-anchor': 'end' }, v); });
+  [1, 25, 50, 75, 100].forEach(function (k) { mk(svg, 'text', { x: sx(k), y: H - B + 22, 'text-anchor': 'middle' }, k + '個'); });
+  mk(svg, 'line', { x1: L, x2: W - R, y1: sy(1.6449), y2: sy(1.6449), stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+  var a = 0, b = 0, d2 = '', d1 = '';
+  for (var k = 1; k <= n; k++) { a += 1 / (k * k); b += 1 / k; d2 += (k > 1 ? ' L' : 'M') + sx(k).toFixed(1) + ' ' + sy(a).toFixed(1); d1 += (k > 1 ? ' L' : 'M') + sx(k).toFixed(1) + ' ' + sy(b).toFixed(1); }
+  mk(svg, 'path', { d: d1, fill: 'none', stroke: 'var(--c-orange)', 'stroke-width': 2.5 });
+  mk(svg, 'path', { d: d2, fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 2.5 });
+  mk(svg, 'text', { x: W - R + 8, y: sy(b) + 5, class: 'ink', style: 'font-size:14px' }, 's=1 約' + b.toFixed(2));
+  mk(svg, 'text', { x: W - R + 8, y: sy(a) + 5, class: 'ink', style: 'font-size:14px' }, 's=2 約' + a.toFixed(3));
+  mk(svg, 'text', { x: W - R + 8, y: sy(1.6449) + 26, style: 'font-size:12px' }, '→ 1.645');
+})();
+(function () {
+  var g = document.getElementById('cgrid');
+  for (var x = 60; x <= 600; x += 80) mk(g, 'line', { class: 'grid', x1: x, x2: x, y1: 20, y2: 250 });
+  for (var y = 30; y <= 250; y += 40) mk(g, 'line', { class: 'grid', x1: 60, x2: 600, y1: y, y2: y });
 })();
 </script>
